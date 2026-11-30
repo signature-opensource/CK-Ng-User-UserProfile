@@ -7,12 +7,14 @@ using CK.DB.User.UserPassword;
 using CK.IO.Actor;
 using CK.IO.UserProfile.UserPassword.Lost;
 using CK.Ng.UserProfile.UserPassword.Lost.Tests.MyLayout;
+using CK.Setup;
 using CK.SqlServer;
 using CK.Testing;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using NUnit.Framework;
 using Shouldly;
+using System;
 using System.Diagnostics;
 using static CK.Testing.MonitorTestHelper;
 
@@ -62,15 +64,17 @@ public class UserPasswordLostTests
 
         tsConfig.ActiveCultures.Add( NormalizedCultureInfo.EnsureNormalizedCultureInfo( "fr" ) );
 
-        // Back-end translations: [Globalization.LocalePackage] pulls the type in, but the engine only
-        // scans its Res/locales folder when the Globalization aspect is configured. Without this the
-        // UserMessage answers silently fall back to the English text written in the handler.
-        configuration.EnsureAspect<CK.Setup.GlobalizationAspectConfiguration>();
-        var globalization = configuration.FirstBinPath.EnsureAspect<CK.Setup.GlobalizationBinPathAspectConfiguration>();
-        globalization.ActiveCultures = "fr";
+        // Back-end translations: the "Globalization" singleton merges the Res/locales of the packages that carry a
+        // [Globalization.LocalePackage] for the active cultures of the App, configured in its "Singletons" (the
+        // configuration of the AppContext that the engine run receives). Without the translations the UserMessage
+        // answers fall back to the English text written in the handler.
+        var appContext = ImmutableConfigurationSection.CreateFromJson( "ckonf", """{ "App": { "Singletons": { "Globalization": { "ActiveCultures": "fr" } } } }""" );
 
         configuration.FirstBinPath.Types.Add( typeof( TestClientApplicationFeatureDriver ) );
-        var engineRes = (await configuration.RunSuccessfullyAsync());
+        // A new generated assembly per run (as the RunSuccessfullyAsync of CK.Testing does).
+        configuration.GeneratedAssemblyName = EngineConfiguration.GeneratedAssemblyNamePrefix + DateTime.UtcNow.ToString( ".yMMdHHmsfffff" );
+        var engineRes = (await configuration.RunAsync( TestHelper.Monitor, appContextConfiguration: appContext )).ShouldNotBeNull();
+        engineRes.Status.ShouldNotBe( RunStatus.Failed );
 
         // The mailer writes to a pickup directory instead of sending: the real PasswordLostMailer
         // runs, so the Fluid templates are actually rendered and can be asserted on.

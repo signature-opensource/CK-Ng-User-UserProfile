@@ -8,10 +8,10 @@
     "SqlServer": { "DefaultDatabaseConnectionString": "Server=.;Database=UserProfileSampleDB_LOCAL;Integrated Security=True;TrustServerCertificate=true" }
   },
   "App": {
-    // Merges the Res/locales sets of the packages that carry a [Globalization.LocalePackage], so the UserMessage answers
-    // of the command handlers are translated back-end side. "fr" must be listed explicitly: unlike the TypeScript
-    // configuration, this one has no DefaultCulture that would add it to the set.
-    "Aspects": { "Globalization": { "ActiveCultures": "fr, fr-CA, de-be, nl-BE, zh" } },
+    // The "Globalization" singleton merges the Res/locales sets of the packages that carry a [Globalization.LocalePackage],
+    // so the UserMessage answers of the command handlers are translated back-end side. "fr" must be listed explicitly:
+    // unlike the TypeScript configuration, this one has no DefaultCulture that would add it to the set.
+    "Singletons": { "Globalization": { "ActiveCultures": "fr, fr-CA, de-be, nl-BE, zh" } },
     "AllowedHosts": "*",
     "Authentication": {
         "Oidc.SignatureAD": {
