@@ -27,7 +27,6 @@ namespace CK.UserProfile.UserPassword.Lost;
 /// </para>
 /// </summary>
 [PartyFeatureOption( "PasswordLost", TypeActivation.ByDefault )]
-[Configuration<PasswordLostOptionConfiguration>]
 [Requires<AuthCenterPasswordOption>]
 [Requires<MailSenderFeatureDriver>]
 public sealed class PasswordLostOption : IPartyComponentOption<LocalAuthCenterFeatureDriver>
