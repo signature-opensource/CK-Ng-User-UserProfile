@@ -34,7 +34,7 @@ drops an unused reference).
 The flow and its policy are an option of the Authentication Center, where the users are
 ([`PasswordLostOption`](PasswordLostOption.cs), see
 [the options of the party components](https://github.com/signature-opensource/CK-AppIdentity/blob/stable/CK.AppIdentity/PartyComponentOptions/README.md)).
-It is enabled by default: referencing this package brings the flow.
+It is opt-in: the configuration of the AuthCenter declares it (its section, or `"PasswordLost": true`).
 
 ```jsonc
 "Local": {

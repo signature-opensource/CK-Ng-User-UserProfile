@@ -9,8 +9,8 @@ namespace CK.UserProfile.UserPassword.Lost;
 
 /// <summary>
 /// The "PasswordLost" option of the AuthCenter: the lost password flow of the users of an Authentication Center, and its
-/// policy. Enabled by default: <c>"AuthCenter": { "PasswordLost": false }</c> turns the flow off (no recovery mail is
-/// sent, a recovery link is refused).
+/// policy. Opt-in: the configuration of the AuthCenter declares it (its section, or <c>"PasswordLost": true</c>); without
+/// it, the flow is off (no recovery mail is sent, a recovery link is refused).
 /// <code>
 /// "AuthCenter": {
 ///   "PasswordLost": {
@@ -22,11 +22,10 @@ namespace CK.UserProfile.UserPassword.Lost;
 /// Its configuration is <see cref="PasswordLostOptionConfiguration"/>: an invalid one is an error.
 /// <para>
 /// It exists only with the "Password" option of the AuthCenter (no password, nothing to recover) and the "MailSender"
-/// feature of the party (the recovery mail): enabled by default, it is disabled with them; enabled explicitly, it is an
-/// error without them.
+/// feature of the party (the recovery mail): declared, it is an error without them.
 /// </para>
 /// </summary>
-[PartyFeatureOption( "PasswordLost", TypeActivation.ByDefault )]
+[PartyFeatureOption( "PasswordLost" )]
 [Requires<AuthCenterPasswordOption>]
 [Requires<MailSenderFeatureDriver>]
 public sealed class PasswordLostOption : IPartyComponentOption<LocalAuthCenterFeatureDriver>

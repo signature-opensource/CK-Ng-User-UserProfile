@@ -88,7 +88,9 @@ public class UserPasswordLostTests
         void Identity( MutableConfigurationSection c )
         {
             c["FullName"] = "Test/$UserPasswordLost";
-            // The application is its own AuthCenter (its section declares it).
+            // The application is its own AuthCenter (its section declares it, with its opt-in options).
+            c["Local:AuthCenter:Password"] = "true";
+            c["Local:AuthCenter:Weak"] = "true";
             // The links of the mails target the default client application of the party (TestClientApplicationFeatureDriver).
             c["Local:PublicUrl"] = "https://front.example.com";
             // Exercises the configurable lifetime rather than the 2 hours default (the PasswordLost option of the AuthCenter).
