@@ -86,7 +86,7 @@ This trips people up, so it is worth stating plainly:
   [`PasswordLostLocalePackage`](PasswordLostLocalePackage.cs) (`[Globalization.LocalePackage]`) and
   translate the **back-end answers**, which travel as `UserMessage` - a resource name plus an English
   fallback text - and are resolved server-side from the command current culture. They are merged at build time for
-  the active cultures of the "Globalization" singleton of the App (`"Singletons": { "Globalization": { "ActiveCultures": "fr" } }`,
+  the active cultures of the "Globalization" configurable singleton of the App (`"Globalization": { "ActiveCultures": "fr" }`,
   otherwise the cultures of the locale files).
 - The `Res/ts-locales/*.jsonc` of the pages (in
   [CK.Ng.UserProfile.UserPassword.Lost](../CK.Ng.UserProfile.UserPassword.Lost/README.md)) feed

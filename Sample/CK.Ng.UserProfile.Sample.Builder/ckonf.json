@@ -2,16 +2,14 @@
   // The configuration of the builder: its App "CK.Ng.UserProfile.Sample" (named after the builder) is the CK.Ng.UserProfile.Sample.App project (its code) and the CK.Ng.UserProfile.Sample.Host project,
   // whose appsettings.json is generated from the "App" section below (without its compile time keys; the keys of its
   // party go in the "CK-AppIdentity" section).
-  // The configurable real objects of the AppContext: its database ("SqlServer", set up by the build); its section is
-  // projected at the same path in the host's appsettings.json ("RealObjects:SqlServer").
-  "RealObjects": {
-    "SqlServer": { "DefaultDatabaseConnectionString": "Server=.;Database=UserProfileSampleDB_LOCAL;Integrated Security=True;TrustServerCertificate=true" }
-  },
+  // The configurable real objects of the AppContext are its root keys, by their name: its database ("SqlServer", set up by the build); its section is
+  // projected at the same root key in the host's appsettings.json ("SqlServer").
+  "SqlServer": { "DefaultDatabaseConnectionString": "Server=.;Database=UserProfileSampleDB_LOCAL;Integrated Security=True;TrustServerCertificate=true" },
   "App": {
-    // The "Globalization" singleton merges the Res/locales sets of the packages that carry a [Globalization.LocalePackage],
+    // The "Globalization" configurable singleton (a root key of the App) merges the Res/locales sets of the packages that carry a [Globalization.LocalePackage],
     // so the UserMessage answers of the command handlers are translated back-end side. "fr" must be listed explicitly:
     // unlike the TypeScript configuration, this one has no DefaultCulture that would add it to the set.
-    "Singletons": { "Globalization": { "ActiveCultures": "fr, fr-CA, de-be, nl-BE, zh" } },
+    "Globalization": { "ActiveCultures": "fr, fr-CA, de-be, nl-BE, zh" },
     "AllowedHosts": "*",
     "Authentication": {
         "Oidc.SignatureAD": {
