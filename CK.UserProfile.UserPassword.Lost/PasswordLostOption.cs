@@ -62,7 +62,6 @@ public sealed class PasswordLostOption : IPartyComponentOption<LocalAuthCenterFe
 /// <summary>
 /// The configuration of the <see cref="PasswordLostOption"/>.
 /// </summary>
-[ConfigurationModel]
 public sealed class PasswordLostOptionConfiguration : IConfigurationModel
 {
     /// <summary>
