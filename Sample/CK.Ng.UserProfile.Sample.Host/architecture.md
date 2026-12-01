@@ -57,7 +57,7 @@ Package: `CK.AppIdentity.HttpEndpoint`
 
 Package: `CK.AppIdentity.AuthCenter.Local`
 
-Options: `PasswordLost`
+Options: `Password`, `PasswordLost`
 
 ### Feature `MailSender`
 
