@@ -117,7 +117,7 @@ public class PasswordLostMailer : IPasswordLostMailer
                                                                              object model,
                                                                              string clientUrl )
     {
-        var branding = _brandingProvider.GetBranding();
+        var branding = _brandingProvider.GetBranding( _localParty.LocalParty );
         var ambient = new Dictionary<string, object> { ["branding"] = branding };
 
         var bodyHtml = await _fluid.RenderAsync( bodyTemplateName, culture, model, ambient );
