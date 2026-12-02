@@ -17,6 +17,7 @@ using Shouldly;
 using System;
 using System.Diagnostics;
 using static CK.Testing.MonitorTestHelper;
+using Microsoft.Extensions.Configuration;
 
 namespace CK.Ng.UserProfile.UserPassword.Lost.Tests;
 
@@ -105,18 +106,21 @@ public class UserPasswordLostTests
             c["Local:MailSender:Default"] = "NoReply";
             c["Local:AuthCenter:PasswordLost:Sender"] = "Pickup";
         }
-        var appIdentity = AppIdentityConfiguration.Create( TestHelper.Monitor, Identity );
-        Throw.CheckState( appIdentity != null );
+        // The "AppIdentity" configurable singleton is read by the generated code from the configuration of the startup
+        // services.
+        var identity = new MutableConfigurationSection( "AppIdentity" );
+        Identity( identity );
+        var startup = new SimpleServiceContainer();
+        startup.Add( typeof( IConfiguration ), new ConfigurationBuilder().AddInMemoryCollection( identity.AsEnumerable() ).Build() );
 
-        static void ConfigureHostServices( IServiceCollection services, AppIdentityConfiguration appIdentity )
+        static void ConfigureHostServices( IServiceCollection services )
         {
-            services.AddSingleton( appIdentity );
             // The recovery token is protected by ASP.NET Core Data Protection.
             services.AddDataProtection();
         }
 
         #region Ensuring TestUser, its password and its validated primary e-mail...
-        var autoServices = engineRes.CreateAutomaticServices( configureServices: services => ConfigureHostServices( services, appIdentity ) );
+        var autoServices = engineRes.LoadMap().CreateAutomaticServices( startupServices: startup, configureServices: ConfigureHostServices );
         using( var scope = autoServices.Services.CreateScope() )
         using( var ctx = new SqlStandardCallContext() )
         {

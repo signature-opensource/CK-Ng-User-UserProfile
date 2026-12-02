@@ -12,6 +12,7 @@ using Microsoft.AspNetCore.DataProtection;
 using Microsoft.Extensions.DependencyInjection;
 using NUnit.Framework;
 using static CK.Testing.MonitorTestHelper;
+using Microsoft.Extensions.Configuration;
 
 namespace CK.Ng.UserProfile.UserOidc.Tests;
 
@@ -45,12 +46,13 @@ public class UserOidcTests
 
         var engineRes = await configuration.RunSuccessfullyAsync();
 
-        var autoServices = engineRes.CreateAutomaticServices( configureServices: services =>
-        {
-            // The application is its own AuthCenter: its identity service needs its configuration.
-            services.AddSingleton( AppIdentityConfiguration.Create( TestHelper.Monitor, AuthCenterApplicationTestingExtensions.DefaultIdentity )! );
-            services.AddDataProtection();
-        } );
+        // The "AppIdentity" configurable singleton is read by the generated code from the configuration of the startup
+        // services. The application is its own AuthCenter.
+        var identity = new MutableConfigurationSection( "AppIdentity" );
+        AuthCenterApplicationTestingExtensions.DefaultIdentity( identity );
+        var startup = new SimpleServiceContainer();
+        startup.Add( typeof( IConfiguration ), new ConfigurationBuilder().AddInMemoryCollection( identity.AsEnumerable() ).Build() );
+        var autoServices = engineRes.LoadMap().CreateAutomaticServices( startupServices: startup, configureServices: services => services.AddDataProtection() );
         using( var scope = autoServices.Services.CreateScope() )
         using( var ctx = new SqlStandardCallContext() )
         {

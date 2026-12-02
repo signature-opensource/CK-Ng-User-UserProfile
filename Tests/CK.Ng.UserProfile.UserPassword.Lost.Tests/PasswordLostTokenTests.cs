@@ -12,6 +12,7 @@ using Shouldly;
 using static CK.Testing.MonitorTestHelper;
 using PasswordLostQueries = CK.UserProfile.UserPassword.Lost.PasswordLostQueries;
 using PasswordLostTokenService = CK.UserProfile.UserPassword.Lost.PasswordLostTokenService;
+using Microsoft.Extensions.Configuration;
 
 namespace CK.Ng.UserProfile.UserPassword.Lost.Tests;
 
@@ -39,7 +40,9 @@ public class PasswordLostTokenTests
         configuration.FirstBinPath.Types.Add( typeof( TestClientApplicationFeatureDriver ) );
         var engineRes = await configuration.RunSuccessfullyAsync();
 
-        var appIdentity = AppIdentityConfiguration.Create( TestHelper.Monitor, c =>
+        // The "AppIdentity" configurable singleton is read by the generated code from the configuration of the startup
+        // services.
+        var c = new MutableConfigurationSection( "AppIdentity" );
         {
             c["FullName"] = "Test/$PasswordLostToken";
             // The store of the test project (as CreateRunningAspNetServerAsync does), not the machine-wide one of the
@@ -54,13 +57,10 @@ public class PasswordLostTokenTests
             c["Local:MailSender:MailKit:Senders:Pickup:UsePickupDirectory"] = "true";
             c["Local:MailSender:MailKit:Senders:Pickup:PickupDirectory"] = TestHelper.TestProjectFolder.Combine( "obj/MailPickupToken" ).Path;
             c["Local:MailSender:MailKit:Senders:Pickup:SendEmail"] = "false";
-        } );
-        Throw.CheckState( appIdentity != null );
-        _services = engineRes.CreateAutomaticServices( configureServices: services =>
-        {
-            services.AddSingleton( appIdentity );
-            services.AddDataProtection();
-        } );
+        }
+        var startup = new SimpleServiceContainer();
+        startup.Add( typeof( IConfiguration ), new ConfigurationBuilder().AddInMemoryCollection( c.AsEnumerable() ).Build() );
+        _services = engineRes.LoadMap().CreateAutomaticServices( startupServices: startup, configureServices: services => services.AddDataProtection() );
         // The mail sender is a feature of the party: the identity service must be started.
         await _services.Services.GetRequiredService<ApplicationIdentityService>().StartAndInitializeAsync();
     }
