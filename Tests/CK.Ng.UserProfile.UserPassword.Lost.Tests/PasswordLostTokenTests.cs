@@ -39,7 +39,7 @@ public class PasswordLostTokenTests
         configuration.FirstBinPath.Types.Add( typeof( TestClientApplicationFeatureDriver ) );
         var engineRes = await configuration.RunSuccessfullyAsync();
 
-        var appIdentity = ApplicationIdentityServiceConfiguration.Create( TestHelper.Monitor, c =>
+        var appIdentity = AppIdentityConfiguration.Create( TestHelper.Monitor, c =>
         {
             c["FullName"] = "Test/$PasswordLostToken";
             // The store of the test project (as CreateRunningAspNetServerAsync does), not the machine-wide one of the

@@ -83,7 +83,7 @@ public class UserPasswordLostTests
         if( Directory.Exists( pickupDirectory ) ) Directory.Delete( pickupDirectory, true );
         Directory.CreateDirectory( pickupDirectory );
 
-        // PasswordLostTokenService, the front URL resolver and the mailer all read the CK-AppIdentity
+        // PasswordLostTokenService, the front URL resolver and the mailer all read the "AppIdentity"
         // configuration: a real host gets it from appsettings, here it is built in memory.
         void Identity( MutableConfigurationSection c )
         {
@@ -105,10 +105,10 @@ public class UserPasswordLostTests
             c["Local:MailSender:Default"] = "NoReply";
             c["Local:AuthCenter:PasswordLost:Sender"] = "Pickup";
         }
-        var appIdentity = ApplicationIdentityServiceConfiguration.Create( TestHelper.Monitor, Identity );
+        var appIdentity = AppIdentityConfiguration.Create( TestHelper.Monitor, Identity );
         Throw.CheckState( appIdentity != null );
 
-        static void ConfigureHostServices( IServiceCollection services, ApplicationIdentityServiceConfiguration appIdentity )
+        static void ConfigureHostServices( IServiceCollection services, AppIdentityConfiguration appIdentity )
         {
             services.AddSingleton( appIdentity );
             // The recovery token is protected by ASP.NET Core Data Protection.

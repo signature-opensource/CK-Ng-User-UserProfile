@@ -1,7 +1,7 @@
 {
   // The configuration of the builder: its App "CK.Ng.UserProfile.Sample" (named after the builder) is the CK.Ng.UserProfile.Sample.App project (its code) and the CK.Ng.UserProfile.Sample.Host project,
-  // whose appsettings.json is generated from the "App" section below (without its compile time keys; the keys of its
-  // party go in the "CK-AppIdentity" section).
+  // whose appsettings.json is generated from the "App" section below (without its compile time keys; its party is its
+  // "AppIdentity" section).
   // The configurable real objects of the AppContext are its root keys, by their name: its database ("SqlServer", set up by the build); its section is
   // projected at the same root key in the host's appsettings.json ("SqlServer").
   "SqlServer": { "DefaultDatabaseConnectionString": "Server=.;Database=UserProfileSampleDB_LOCAL;Integrated Security=True;TrustServerCertificate=true" },
@@ -22,34 +22,35 @@
             "RequireHttpsMetadata": false
         }
     },
-    "FullName": "Sample/$Server",
-    "Local": {
-        // This application is its own AuthCenter, and its web server is its "HttpEndpoint" feature.
-        "HttpEndpoint": { "Urls": "http://localhost:5400" },
-        "AuthCenter": {
-            "CriticalLifetimes": {
-                "Basic": "00:05:00"
-            },
-            // The options of the AuthCenter are opt-in: the password login.
-            "Password": true,
-            // The lost password flow (CK.UserProfile.UserPassword.Lost): how long a recovery link stays valid.
-            "PasswordLost": { "TokenLifetime": "02:00:00" }
-        },
-        "MailSender": {
-            "MailKit": {
-                "Senders": {
-                    "NoReply": {
-                        "UsePickupDirectory": true,
-                        "PickupDirectory": "Mails",
-                        "SendEmail": false
-                    }
-                }
-            }
-        },
-        // The client application "App" (Clients/App of the host), served by the host (CK.TS.AspNet.Clients) on "/".
-        "PartyClient": { "App": { "TypeScript": { "IntegrationMode": "Inline", "DefaultCulture": "fr", "ActiveCultures": "fr-CA, de-be, nl-BE, zh" }, "NgApp": { "RequestPath": "/", "DevServerPort": 4400 }, "Hosting": true } }
+    "AppIdentity": {
+      "FullName": "Sample/$Server",
+      "Local": {
+          // This application is its own AuthCenter, and its web server is its "HttpEndpoint" feature.
+          "HttpEndpoint": { "Urls": "http://localhost:5400" },
+          "AuthCenter": {
+              "CriticalLifetimes": {
+                  "Basic": "00:05:00"
+              },
+              // The options of the AuthCenter are opt-in: the password login.
+              "Password": true,
+              // The lost password flow (CK.UserProfile.UserPassword.Lost): how long a recovery link stays valid.
+              "PasswordLost": { "TokenLifetime": "02:00:00" }
+          },
+          "MailSender": {
+              "MailKit": {
+                  "Senders": {
+                      "NoReply": {
+                          "UsePickupDirectory": true,
+                          "PickupDirectory": "Mails",
+                          "SendEmail": false
+                      }
+                  }
+              }
+          },
+          // The client application "App" (Clients/App of the host), served by the host (CK.TS.AspNet.Clients) on "/".
+          "PartyClient": { "App": { "TypeScript": { "IntegrationMode": "Inline", "DefaultCulture": "fr", "ActiveCultures": "fr-CA, de-be, nl-BE, zh" }, "NgApp": { "RequestPath": "/", "DevServerPort": 4400 }, "Hosting": true } }
+      }
     },
-    "Parties": [],
     "CK-Monitoring": {
         "LogPath": "Logs",
         "HandleDotNetLogs": true,

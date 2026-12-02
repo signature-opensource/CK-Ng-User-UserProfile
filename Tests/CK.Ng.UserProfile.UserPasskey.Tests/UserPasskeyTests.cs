@@ -49,7 +49,7 @@ public class UserPasskeyTests
         var autoServices = engineRes.CreateAutomaticServices( configureServices: services =>
         {
             // The application is its own AuthCenter: its identity service needs its configuration.
-            services.AddSingleton( ApplicationIdentityServiceConfiguration.Create( TestHelper.Monitor, AuthCenterApplicationTestingExtensions.DefaultIdentity )! );
+            services.AddSingleton( AppIdentityConfiguration.Create( TestHelper.Monitor, AuthCenterApplicationTestingExtensions.DefaultIdentity )! );
             services.AddDataProtection();
         } );
         using( var scope = autoServices.Services.CreateScope() )
