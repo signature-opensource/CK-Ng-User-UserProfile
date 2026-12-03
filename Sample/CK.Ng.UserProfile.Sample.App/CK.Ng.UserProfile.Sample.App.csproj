@@ -8,29 +8,29 @@
     <IsPackable>False</IsPackable>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="CK.AppIdentity" Version="4.0.0-0.uc.4.ci.8" />
-    <PackageReference Include="CK.Cris.AspNet" Version="3.0.0-0.uc.4.ci.256" />
+    <PackageReference Include="CK.AppIdentity" Version="4.0.0-0.uc.4.ci.9" />
+    <PackageReference Include="CK.Cris.AspNet" Version="3.0.0-0.uc.4.ci.257" />
     <!-- This application is a party whose web server is the "HttpEndpoint" feature (see appsettings.json of the host). -->
-    <PackageReference Include="CK.AppIdentity.HttpEndpoint" Version="25.0.0-0.uc.4.ci.140" />
+    <PackageReference Include="CK.AppIdentity.HttpEndpoint" Version="25.0.0-0.uc.4.ci.141" />
     <!-- The host serves its client application (Clients/App): its dev server in Development, its dist otherwise. -->
-    <PackageReference Include="CK.TS.AspNet.Clients" Version="3.0.1-0.uc.4.ci.191" />
+    <PackageReference Include="CK.TS.AspNet.Clients" Version="3.0.1-0.uc.4.ci.192" />
     <!-- This application is its own AuthCenter (with its HTTP front). -->
-    <PackageReference Include="CK.AppIdentity.AuthCenter.Local" Version="4.0.0-0.uc.4.ci.148" />
+    <PackageReference Include="CK.AppIdentity.AuthCenter.Local" Version="4.0.0-0.uc.4.ci.149" />
     <!-- The "Password" option: the "Basic" scheme family (its provider is CK.DB.User.UserPassword). -->
-    <PackageReference Include="CK.AppIdentity.AuthCenter.Password" Version="4.0.0-0.uc.4.ci.148" />
-    <PackageReference Include="CK.Cris.AspNet.Authentication" Version="3.0.0-0.uc.4.ci.256" />
-    <PackageReference Include="CK.Cris.Workspace" Version="18.0.0-0.uc.4.ci.142" />
+    <PackageReference Include="CK.AppIdentity.AuthCenter.Password" Version="4.0.0-0.uc.4.ci.149" />
+    <PackageReference Include="CK.Cris.AspNet.Authentication" Version="3.0.0-0.uc.4.ci.257" />
+    <PackageReference Include="CK.Cris.Workspace" Version="18.0.0-0.uc.4.ci.143" />
       
-    <PackageReference Include="CK.DB.User.NamedUser" Version="31.0.0-0.uc.4.ci.147" />
-    <PackageReference Include="CK.DB.User.PreferredCulture" Version="3.0.0-0.uc.4.ci.147" />
+    <PackageReference Include="CK.DB.User.NamedUser" Version="31.0.0-0.uc.4.ci.148" />
+    <PackageReference Include="CK.DB.User.PreferredCulture" Version="3.0.0-0.uc.4.ci.148" />
     <!-- TODO: version of the CK-DB-User-UserBanned release carrying BannedActorValidator. -->
-    <PackageReference Include="CK.DB.User.UserBanned" Version="4.0.0-0.uc.4.ci.139" />
-    <PackageReference Include="CK.DB.User.UserPassword" Version="31.0.0-0.uc.4.ci.152" />
-    <PackageReference Include="CK.DB.User.UserPassword.Reset" Version="31.0.0-0.uc.4.ci.152" />
-    <PackageReference Include="CK.DB.Workspace" Version="18.0.0-0.uc.4.ci.142" />
+    <PackageReference Include="CK.DB.User.UserBanned" Version="4.0.0-0.uc.4.ci.140" />
+    <PackageReference Include="CK.DB.User.UserPassword" Version="31.0.0-0.uc.4.ci.153" />
+    <PackageReference Include="CK.DB.User.UserPassword.Reset" Version="31.0.0-0.uc.4.ci.153" />
+    <PackageReference Include="CK.DB.Workspace" Version="18.0.0-0.uc.4.ci.143" />
       
-    <PackageReference Include="CK.Ng.Zorro.BackOffice" Version="3.0.0-0.uc.4.ci.216" />
-    <PackageReference Include="CK.Ng.Cris.AspNet.Authentication.Basic" Version="3.0.0-0.uc.4.ci.256" />
+    <PackageReference Include="CK.Ng.Zorro.BackOffice" Version="3.0.0-0.uc.4.ci.217" />
+    <PackageReference Include="CK.Ng.Cris.AspNet.Authentication.Basic" Version="3.0.0-0.uc.4.ci.257" />
       
     <PackageReference Include="CK.SqlServer.Transaction" Version="15.0.0-0.uc.4.ci.57" />
       
