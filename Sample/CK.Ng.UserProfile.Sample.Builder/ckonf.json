@@ -4,7 +4,7 @@
   // "AppIdentity" section).
   // The configurable real objects of the AppContext are its root keys, by their name: its database ("SqlServer", set up by the build); its section is
   // projected at the same root key in the host's appsettings.json ("SqlServer").
-  "SqlServer": { "DefaultDatabaseConnectionString": "Server=.;Database=UserProfileSampleDB_LOCAL;Integrated Security=True;TrustServerCertificate=true" },
+  "SqlServer": { "DefaultDatabaseConnectionString": { "$SECRET": "SqlServer:DefaultDatabaseConnectionString" } },
   "App": {
     // The "Globalization" configurable singleton (a root key of the App) merges the Res/locales sets of the packages that carry a [Globalization.LocalePackage],
     // so the UserMessage answers of the command handlers are translated back-end side. "fr" must be listed explicitly:
