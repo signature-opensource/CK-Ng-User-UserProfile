@@ -12,7 +12,7 @@
 
     <ItemGroup>
         <!-- TODO: version of the CK-DB-User-UserBanned release carrying IUserProfile.IsBanned. -->
-        <PackageReference Include="CK.IO.User.UserBanned" Version="4.0.0-0.uc-linux.0.ci.12" />
+        <PackageReference Include="CK.IO.User.UserBanned" Version="4.0.0-0.uc-linux" />
     </ItemGroup>
 
 </Project>
