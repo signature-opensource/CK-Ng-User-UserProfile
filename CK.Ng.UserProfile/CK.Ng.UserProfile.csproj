@@ -6,8 +6,8 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="CK.IO.Actor" Version="3.0.0-0.uc.7.ci.19" />
-    <PackageReference Include="CK.Ng.Cris.AspNet.Authentication" Version="4.0.0-0.uc.2.ci.23" />
-    <PackageReference Include="CK.Ng.Zorro.Basic" Version="4.0.0-0.uc.2.ci.17" />
+    <PackageReference Include="CK.Ng.Cris.AspNet.Authentication" Version="4.0.0-0.uc.2.ci.24" />
+    <PackageReference Include="CK.Ng.Zorro.Basic" Version="4.0.0-0.uc.2.ci.18" />
   </ItemGroup>
   <ItemGroup>
     <!-- The commands of the profile (IUpdateUserCommand), handled where the database is (CK.UserProfile). -->
