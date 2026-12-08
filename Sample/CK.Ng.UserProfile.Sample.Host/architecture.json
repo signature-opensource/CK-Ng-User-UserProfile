@@ -5,7 +5,7 @@
         "Name": "CK.AppIdentity.Cris.IGetAcceptingRemotesQCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Internal",
-        "Result": "IList\u003Cstring\u003E?",
+        "Result": "IList<string>?",
         "Sensitive": false,
         "AmbientValues": [],
         "Handler": {
@@ -700,7 +700,7 @@
         "Name": "CK.IO.Authentication.IGetLoginSchemesQCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
-        "Result": "IList\u003CCK.IO.Authentication.ILoginSchemeInfo\u003E?",
+        "Result": "IList<CK.IO.Authentication.ILoginSchemeInfo>?",
         "Sensitive": false,
         "AmbientValues": [],
         "Handler": {
@@ -917,7 +917,7 @@
         "Name": "CK.IO.Globalization.Commands.IGetAllCulturesQCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
-        "Result": "List\u003CCK.IO.Globalization.ICulture\u003E?",
+        "Result": "List<CK.IO.Globalization.ICulture>?",
         "Sensitive": false,
         "AmbientValues": [],
         "Handler": {
@@ -935,7 +935,7 @@
         "Name": "CK.IO.Globalization.Commands.IGetCultureHierarchyQCommand",
         "Kind": "CommandWithResult",
         "Exposure": "Public",
-        "Result": "List\u003CCK.IO.Globalization.ICulture\u003E?",
+        "Result": "List<CK.IO.Globalization.ICulture>?",
         "Sensitive": false,
         "AmbientValues": [],
         "Handler": {
