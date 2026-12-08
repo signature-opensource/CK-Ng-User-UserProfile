@@ -276,3 +276,4 @@ CodeCakeBuilder/[Rr]eleases/
 
 # The install marker of the CK.TypeScript engine (it describes the local install).
 **/.yarn/ck-install-state
+[Ll]ogs/
