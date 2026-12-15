@@ -6,7 +6,7 @@
   </PropertyGroup>
   <ItemGroup>
     <!-- The commands (handled by CK.DB.User.UserPasskey, where the database is). -->
-    <PackageReference Include="CK.IO.User.UserPasskey" Version="0.1.1-0.configurator.0.ci.4" />
+    <PackageReference Include="CK.IO.User.UserPasskey" Version="0.1.1-0.configurator.0.ci.5" />
     <!-- The registration button and the passkey HTTP front. -->
     <PackageReference Include="CK.Ng.Cris.AspNet.Authentication.Passkey" Version="4.0.1-0.configurator.0.ci.7" />
   </ItemGroup>
