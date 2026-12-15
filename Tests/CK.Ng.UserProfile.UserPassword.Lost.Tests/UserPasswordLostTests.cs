@@ -16,6 +16,7 @@ using NUnit.Framework;
 using Shouldly;
 using System;
 using System.Diagnostics;
+using System.Text.Json.Nodes;
 using static CK.Testing.MonitorTestHelper;
 using Microsoft.Extensions.Configuration;
 
@@ -67,14 +68,13 @@ public class UserPasswordLostTests
 
         // Back-end translations: the "Globalization" singleton merges the Res/locales of the packages that carry a
         // [Globalization.LocalePackage] for the active cultures of the App, configured by its root key "Globalization" (the
-        // configuration of the AppContext that the engine run receives). Without the translations the UserMessage
-        // answers fall back to the English text written in the handler.
-        var appContext = ImmutableConfigurationSection.CreateFromJson( "ckonf", """{ "App": { "Globalization": { "ActiveCultures": "fr" } } }""" );
+        // configuration of the AppContext that the engine run receives, next to its "SqlServer"). Without the translations
+        // the UserMessage answers fall back to the English text written in the handler.
+        configuration.EnsureAppContextConfiguration()["App"] = JsonNode.Parse( """{ "Globalization": { "ActiveCultures": "fr" } }""" );
 
         configuration.FirstBinPath.Types.Add( typeof( TestClientApplicationFeatureDriver ) );
-        // A new generated assembly per run (as the RunSuccessfullyAsync of CK.Testing does).
-        configuration.GeneratedAssemblyName = EngineConfiguration.GeneratedAssemblyNamePrefix + DateTime.UtcNow.ToString( ".yMMdHHmsfffff" );
-        var engineRes = (await configuration.RunAsync( TestHelper.Monitor, appContextConfiguration: appContext )).ShouldNotBeNull();
+        // The test RunAsync: a new generated assembly per run, with the configuration of the AppContext.
+        var engineRes = await configuration.RunAsync();
         engineRes.Status.ShouldNotBe( RunStatus.Failed );
 
         // The mailer writes to a pickup directory instead of sending: the real PasswordLostMailer
