@@ -10,6 +10,7 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using NUnit.Framework;
 using Shouldly;
+using System.Text.Json.Nodes;
 using static CK.Testing.MonitorTestHelper;
 
 namespace CK.Ng.UserProfile.PreferredCulture.Tests;
@@ -46,7 +47,7 @@ public class PreferredCultureTests
                                                                                        typeof( IGetUserProfileQCommand ),
                                                                                        typeof( IUserProfile ) );
 
-        tsConfig.ActiveCultures.Add( NormalizedCultureInfo.EnsureNormalizedCultureInfo( "fr" ) );
+        tsConfig["ActiveCultures"] = new JsonArray( "fr" );
         var engineRes = (await configuration.RunSuccessfullyAsync());
 
         var map = engineRes.LoadMap();

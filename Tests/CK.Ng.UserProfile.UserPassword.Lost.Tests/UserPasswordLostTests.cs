@@ -64,13 +64,13 @@ public class UserPasswordLostTests
                                                                                        typeof( IO.User.UserPassword.ISetPasswordCommand ),
                                                                                        typeof( IUserProfile ) );
 
-        tsConfig.ActiveCultures.Add( NormalizedCultureInfo.EnsureNormalizedCultureInfo( "fr" ) );
+        tsConfig["ActiveCultures"] = new JsonArray( "fr" );
 
         // Back-end translations: the "Globalization" singleton merges the Res/locales of the packages that carry a
         // [Globalization.LocalePackage] for the active cultures of the App, configured by its root key "Globalization" (the
         // configuration of the AppContext that the engine run receives, next to its "SqlServer"). Without the translations
         // the UserMessage answers fall back to the English text written in the handler.
-        configuration.EnsureAppContextConfiguration()["App"] = JsonNode.Parse( """{ "Globalization": { "ActiveCultures": "fr" } }""" );
+        configuration.EnsureAppContextConfiguration()["App"]!["Globalization"] = JsonNode.Parse( """{ "ActiveCultures": "fr" }""" );
 
         configuration.FirstBinPath.Types.Add( typeof( TestClientApplicationFeatureDriver ) );
         // The test RunAsync: a new generated assembly per run, with the configuration of the AppContext.

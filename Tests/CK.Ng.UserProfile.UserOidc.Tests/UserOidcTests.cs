@@ -13,6 +13,7 @@ using Microsoft.Extensions.DependencyInjection;
 using NUnit.Framework;
 using static CK.Testing.MonitorTestHelper;
 using Microsoft.Extensions.Configuration;
+using System.Text.Json.Nodes;
 
 namespace CK.Ng.UserProfile.UserOidc.Tests;
 
@@ -42,7 +43,7 @@ public class UserOidcTests
         var tsConfig = configuration.FirstBinPath.EnsureTypeScriptConfigurationAspect( targetProjectPath,
                                                                                        typeof( IGetUserProfileQCommand ),
                                                                                        typeof( IUserProfile ) );
-        tsConfig.ActiveCultures.Add( NormalizedCultureInfo.EnsureNormalizedCultureInfo( "fr" ) );
+        tsConfig["ActiveCultures"] = new JsonArray( "fr" );
 
         var engineRes = await configuration.RunSuccessfullyAsync();
 

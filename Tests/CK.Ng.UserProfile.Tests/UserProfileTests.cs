@@ -14,6 +14,7 @@ using NUnit.Framework;
 using System.Diagnostics;
 using static CK.Testing.MonitorTestHelper;
 using Microsoft.Extensions.Configuration;
+using System.Text.Json.Nodes;
 
 namespace CK.Ng.UserProfile.Tests;
 
@@ -45,7 +46,7 @@ public class UserProfileTests
                                                                                        typeof( IGetUserProfileQCommand ),
                                                                                        typeof( IUserProfile ) );
 
-        tsConfig.ActiveCultures.Add( NormalizedCultureInfo.EnsureNormalizedCultureInfo( "fr" ) );
+        tsConfig["ActiveCultures"] = new JsonArray( "fr" );
         var engineRes = (await configuration.RunSuccessfullyAsync());
 
         #region Ensuring TestUser and its password...

@@ -3,6 +3,7 @@ using CK.IO.Actor;
 using CK.Testing;
 using NUnit.Framework;
 using System.Diagnostics;
+using System.Text.Json.Nodes;
 using static CK.Testing.MonitorTestHelper;
 
 namespace CK.Ng.UserProfile.UserBanned.Tests;
@@ -41,7 +42,7 @@ public class UserBannedTests
                                                                                        typeof( ISetUserNameCommand ),
                                                                                        typeof( IGetUserProfileQCommand ) );
 
-        tsConfig.ActiveCultures.Add( NormalizedCultureInfo.EnsureNormalizedCultureInfo( "fr" ) );
+        tsConfig["ActiveCultures"] = new JsonArray( "fr" );
         await configuration.RunSuccessfullyAsync();
 
         await using var runner = TestHelper.CreateTypeScriptRunner( targetProjectPath );
