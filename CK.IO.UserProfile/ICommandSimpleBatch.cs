@@ -3,14 +3,14 @@ using CK.Core;
 namespace CK.Cris;
 
 // [Abstract] -> should not be sent, must be specified
-public interface ICommandSimpleBatch : ICommandPart, ICommand<ISimpleBatchCommandResultPart>
+public partial interface ICommandSimpleBatch : ICommandPart, ICommand<ISimpleBatchCommandResultPart>
 {
     public IList<(IAbstractCommand Command, string? Description)> Commands { get; }
 }
 
 [CKTypeDefiner]
 // [Virtual]
-public interface ISimpleBatchCommandResultPart : IStandardResultPart
+public partial interface ISimpleBatchCommandResultPart : IStandardResultPart
 {
     public IList<IPocoCommandExecutedCommandResult> Results { get; }
 
@@ -18,4 +18,4 @@ public interface ISimpleBatchCommandResultPart : IStandardResultPart
 }
 
 // Will disappear once we have [Abstract], [Virtual], [Primary], [Secondary]
-public interface IPocoCommandExecutedCommandResult : IPocoCommandExecutedPart { }
+public partial interface IPocoCommandExecutedCommandResult : IPocoCommandExecutedPart { }

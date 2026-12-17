@@ -9,7 +9,7 @@ namespace CK.UserProfile.UserPassword.Lost.Mail;
 /// actually been changed through the recovery flow.
 /// </summary>
 [FluidTemplate( "PasswordSetConfirmation" )]
-public interface IPasswordSetConfirmationModel : IPoco
+public partial interface IPasswordSetConfirmationModel : IPoco
 {
     /// <summary>
     /// The URL (without trailing slash) of the default client application of the party through which the user acts:

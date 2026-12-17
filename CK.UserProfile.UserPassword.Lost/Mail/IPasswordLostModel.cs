@@ -9,7 +9,7 @@ namespace CK.UserProfile.UserPassword.Lost.Mail;
 /// <c>{{ clientUrl }}/auth/recover-password/{{ token }}</c>.
 /// </summary>
 [FluidTemplate( "PasswordLost" )]
-public interface IPasswordLostModel : IPoco
+public partial interface IPasswordLostModel : IPoco
 {
     /// <summary>
     /// The URL (without trailing slash) of the default client application of the party through which the user acts:
