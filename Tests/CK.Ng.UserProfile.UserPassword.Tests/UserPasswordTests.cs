@@ -44,7 +44,7 @@ public class UserPasswordTests
                                                                                        typeof( ISetUserNameCommandResult ),
                                                                                        typeof( IUpdateUserCommand ),
                                                                                        typeof( IUpdateUserCommandResult ),
-                                                                                       typeof( IUserProfile ) );
+                                                                                       typeof( IUserProfile ) ).EnsureCrisFrontier();
 
         tsConfig["ActiveCultures"] = new JsonArray( "fr" );
         var engineRes = (await configuration.RunSuccessfullyAsync());

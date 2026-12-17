@@ -62,7 +62,7 @@ public class UserPasswordLostTests
                                                                                        typeof( ISendForgotPasswordEmailCommand ),
                                                                                        typeof( IRecoverPasswordCommand ),
                                                                                        typeof( IO.User.UserPassword.ISetPasswordCommand ),
-                                                                                       typeof( IUserProfile ) );
+                                                                                       typeof( IUserProfile ) ).EnsureCrisFrontier();
 
         tsConfig["ActiveCultures"] = new JsonArray( "fr" );
 

@@ -45,7 +45,7 @@ public class NamedUserTests
                                                                                        typeof( ISetUserNamesCommand ),
                                                                                        typeof( IUpdateUserCommand ),
                                                                                        typeof( IGetUserProfileQCommand ),
-                                                                                       typeof( IO.Actor.IUserProfile ) );
+                                                                                       typeof( IO.Actor.IUserProfile ) ).EnsureCrisFrontier();
 
         TestHelper.Monitor.DebuggerBreakOn( "TypeScript packages structure:" );
         tsConfig["ActiveCultures"] = new JsonArray( "fr" );

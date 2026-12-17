@@ -43,7 +43,7 @@ public class UserPasskeyTests
 
         var tsConfig = configuration.FirstBinPath.EnsureTypeScriptConfigurationAspect( targetProjectPath,
                                                                                        typeof( IGetUserProfileQCommand ),
-                                                                                       typeof( IUserProfile ) );
+                                                                                       typeof( IUserProfile ) ).EnsureCrisFrontier();
         tsConfig["ActiveCultures"] = new JsonArray( "fr" );
 
         var engineRes = await configuration.RunSuccessfullyAsync();

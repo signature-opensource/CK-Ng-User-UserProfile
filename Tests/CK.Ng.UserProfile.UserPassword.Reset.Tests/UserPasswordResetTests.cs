@@ -46,7 +46,7 @@ public class UserPasswordResetTests
                                                                                        typeof( ISetUserNameCommand ),
                                                                                        typeof( IGetUserProfileQCommand ),
                                                                                        typeof( IO.User.UserPassword.Reset.ISetPasswordCommand ),
-                                                                                       typeof( IO.User.UserPassword.Reset.IUserProfile ) );
+                                                                                       typeof( IO.User.UserPassword.Reset.IUserProfile ) ).EnsureCrisFrontier();
 
         tsConfig["ActiveCultures"] = new JsonArray( "fr" );
         var engineRes = (await configuration.RunSuccessfullyAsync());

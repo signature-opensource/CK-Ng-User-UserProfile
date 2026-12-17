@@ -44,7 +44,7 @@ public class WorkspaceTests
                                                                                        typeof( ISetUserNameCommand ),
                                                                                        typeof( IUpdateUserCommand ),
                                                                                        typeof( IGetUserProfileQCommand ),
-                                                                                       typeof( IUserProfile ) );
+                                                                                       typeof( IUserProfile ) ).EnsureCrisFrontier();
 
         var engineRes = (await configuration.RunSuccessfullyAsync());
 

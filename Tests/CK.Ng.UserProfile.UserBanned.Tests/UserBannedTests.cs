@@ -40,7 +40,7 @@ public class UserBannedTests
         var tsConfig = configuration.FirstBinPath.EnsureTypeScriptConfigurationAspect( targetProjectPath,
                                                                                        typeof( IUpdateUserCommand ),
                                                                                        typeof( ISetUserNameCommand ),
-                                                                                       typeof( IGetUserProfileQCommand ) );
+                                                                                       typeof( IGetUserProfileQCommand ) ).EnsureCrisFrontier();
 
         tsConfig["ActiveCultures"] = new JsonArray( "fr" );
         await configuration.RunSuccessfullyAsync();
