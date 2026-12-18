@@ -10,7 +10,7 @@ namespace CK.IO.UserProfile.UserPassword.Lost;
 /// address is known: the same message is returned in all cases.
 /// </para>
 /// </summary>
-public interface ISendForgotPasswordEmailCommand : ICommand<ICrisBasicCommandResult>, ICommandCurrentCulture
+public partial interface ISendForgotPasswordEmailCommand : ICommand<ICrisBasicCommandResult>, ICommandCurrentCulture
 {
     /// <summary>
     /// Gets or sets the e-mail address the recovery link must be sent to.
