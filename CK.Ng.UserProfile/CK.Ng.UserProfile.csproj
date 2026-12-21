@@ -5,9 +5,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="CK.IO.Actor" Version="3.0.1-0.configurator.3" />
-    <PackageReference Include="CK.Ng.Cris.AspNet.Authentication" Version="5.0.0-0.configurator.3" />
-    <PackageReference Include="CK.Ng.Zorro.Basic" Version="4.0.1-0.configurator.3" />
+    <PackageReference Include="CK.IO.Actor" Version="3.0.1-0.configurator.3.ci.19" />
+    <PackageReference Include="CK.Ng.Cris.AspNet.Authentication" Version="5.0.0-0.configurator.3.ci.25" />
+    <PackageReference Include="CK.Ng.Zorro.Basic" Version="4.0.1-0.configurator.3.ci.28" />
   </ItemGroup>
   <ItemGroup>
     <!-- The commands of the profile (IUpdateUserCommand), handled where the database is (CK.UserProfile). -->
