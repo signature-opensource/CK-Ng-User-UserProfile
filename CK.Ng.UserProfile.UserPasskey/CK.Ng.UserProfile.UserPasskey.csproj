@@ -6,9 +6,9 @@
   </PropertyGroup>
   <ItemGroup>
     <!-- The commands (handled by CK.DB.User.UserPasskey, where the database is). -->
-    <PackageReference Include="CK.IO.User.UserPasskey" Version="0.1.2-0.configurator.0.ci.2" />
+    <PackageReference Include="CK.IO.User.UserPasskey" Version="0.1.2-0.configurator.0.ci.3" />
     <!-- The registration button and the passkey HTTP front. -->
-    <PackageReference Include="CK.Ng.Cris.AspNet.Authentication.Passkey" Version="5.0.0-0.configurator.3.ci.29" />
+    <PackageReference Include="CK.Ng.Cris.AspNet.Authentication.Passkey" Version="5.0.0-0.configurator.3.ci.31" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\CK.Ng.UserProfile\CK.Ng.UserProfile.csproj" />
