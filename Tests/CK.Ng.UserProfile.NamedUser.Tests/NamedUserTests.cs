@@ -40,12 +40,12 @@ public class NamedUserTests
                 "CK.SqlServer.Transaction"
             ] );
 
-        var tsConfig = configuration.FirstBinPath.EnsureTypeScriptConfigurationAspect( targetProjectPath,
-                                                                                       typeof( ISetUserNameCommand ),
-                                                                                       typeof( ISetUserNamesCommand ),
-                                                                                       typeof( IUpdateUserCommand ),
-                                                                                       typeof( IGetUserProfileQCommand ),
-                                                                                       typeof( IO.Actor.IUserProfile ) ).EnsureCrisFrontier();
+        configuration.FirstBinPath.Types.Add( typeof( ISetUserNameCommand ),
+                                              typeof( ISetUserNamesCommand ),
+                                              typeof( IUpdateUserCommand ),
+                                              typeof( IGetUserProfileQCommand ),
+                                              typeof( IO.Actor.IUserProfile ) );
+        var tsConfig = configuration.FirstBinPath.EnsureTypeScriptConfigurationAspect( targetProjectPath ).EnsureCrisFrontier();
 
         TestHelper.Monitor.DebuggerBreakOn( "TypeScript packages structure:" );
         tsConfig["ActiveCultures"] = new JsonArray( "fr" );

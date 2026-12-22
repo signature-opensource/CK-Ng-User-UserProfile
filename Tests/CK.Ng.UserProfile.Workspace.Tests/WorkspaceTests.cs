@@ -39,12 +39,12 @@ public class WorkspaceTests
                 "CK.SqlServer.Transaction"
             ] );
 
-        var tsConfig = configuration.FirstBinPath.EnsureTypeScriptConfigurationAspect( targetProjectPath,
-                                                                                       typeof( IO.UserProfile.Workspace.ISetPreferredWorkspaceIdCommand ),
-                                                                                       typeof( ISetUserNameCommand ),
-                                                                                       typeof( IUpdateUserCommand ),
-                                                                                       typeof( IGetUserProfileQCommand ),
-                                                                                       typeof( IUserProfile ) ).EnsureCrisFrontier();
+        configuration.FirstBinPath.Types.Add( typeof( IO.UserProfile.Workspace.ISetPreferredWorkspaceIdCommand ),
+                                              typeof( ISetUserNameCommand ),
+                                              typeof( IUpdateUserCommand ),
+                                              typeof( IGetUserProfileQCommand ),
+                                              typeof( IUserProfile ) );
+        var tsConfig = configuration.FirstBinPath.EnsureTypeScriptConfigurationAspect( targetProjectPath ).EnsureCrisFrontier();
 
         var engineRes = (await configuration.RunSuccessfullyAsync());
 

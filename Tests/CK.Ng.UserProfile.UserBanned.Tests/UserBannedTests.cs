@@ -37,10 +37,8 @@ public class UserBannedTests
                                                           "CK.Ng.UserProfile",
                                                           "CK.Ng.UserProfile.UserBanned" ] );
 
-        var tsConfig = configuration.FirstBinPath.EnsureTypeScriptConfigurationAspect( targetProjectPath,
-                                                                                       typeof( IUpdateUserCommand ),
-                                                                                       typeof( ISetUserNameCommand ),
-                                                                                       typeof( IGetUserProfileQCommand ) ).EnsureCrisFrontier();
+        configuration.FirstBinPath.Types.Add( typeof( IUpdateUserCommand ), typeof( ISetUserNameCommand ), typeof( IGetUserProfileQCommand ) );
+        var tsConfig = configuration.FirstBinPath.EnsureTypeScriptConfigurationAspect( targetProjectPath ).EnsureCrisFrontier();
 
         tsConfig["ActiveCultures"] = new JsonArray( "fr" );
         await configuration.RunSuccessfullyAsync();

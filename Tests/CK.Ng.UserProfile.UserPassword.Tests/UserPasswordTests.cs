@@ -37,14 +37,14 @@ public class UserPasswordTests
         configuration.FirstBinPath.Assemblies.Add( "CK.Ng.UserProfile" );
         configuration.FirstBinPath.Assemblies.Add( "CK.Ng.UserProfile.UserPassword" );
 
-        var tsConfig = configuration.FirstBinPath.EnsureTypeScriptConfigurationAspect( targetProjectPath,
-                                                                                       typeof( IGetUserProfileQCommand ),
-                                                                                       typeof( ISetPasswordCommand ),
-                                                                                       typeof( ISetUserNameCommand ),
-                                                                                       typeof( ISetUserNameCommandResult ),
-                                                                                       typeof( IUpdateUserCommand ),
-                                                                                       typeof( IUpdateUserCommandResult ),
-                                                                                       typeof( IUserProfile ) ).EnsureCrisFrontier();
+        configuration.FirstBinPath.Types.Add( typeof( IGetUserProfileQCommand ),
+                                              typeof( ISetPasswordCommand ),
+                                              typeof( ISetUserNameCommand ),
+                                              typeof( ISetUserNameCommandResult ),
+                                              typeof( IUpdateUserCommand ),
+                                              typeof( IUpdateUserCommandResult ),
+                                              typeof( IUserProfile ) );
+        var tsConfig = configuration.FirstBinPath.EnsureTypeScriptConfigurationAspect( targetProjectPath ).EnsureCrisFrontier();
 
         tsConfig["ActiveCultures"] = new JsonArray( "fr" );
         var engineRes = (await configuration.RunSuccessfullyAsync());

@@ -41,12 +41,12 @@ public class UserPasswordResetTests
 
         // Registering the Reset extension of IUserProfile is what puts isTemporaryPassword on the
         // generated TypeScript UserProfile, which the navigation guard reads.
-        var tsConfig = configuration.FirstBinPath.EnsureTypeScriptConfigurationAspect( targetProjectPath,
-                                                                                       typeof( IUpdateUserCommand ),
-                                                                                       typeof( ISetUserNameCommand ),
-                                                                                       typeof( IGetUserProfileQCommand ),
-                                                                                       typeof( IO.User.UserPassword.Reset.ISetPasswordCommand ),
-                                                                                       typeof( IO.User.UserPassword.Reset.IUserProfile ) ).EnsureCrisFrontier();
+        configuration.FirstBinPath.Types.Add( typeof( IUpdateUserCommand ),
+                                              typeof( ISetUserNameCommand ),
+                                              typeof( IGetUserProfileQCommand ),
+                                              typeof( IO.User.UserPassword.Reset.ISetPasswordCommand ),
+                                              typeof( IO.User.UserPassword.Reset.IUserProfile ) );
+        var tsConfig = configuration.FirstBinPath.EnsureTypeScriptConfigurationAspect( targetProjectPath ).EnsureCrisFrontier();
 
         tsConfig["ActiveCultures"] = new JsonArray( "fr" );
         var engineRes = (await configuration.RunSuccessfullyAsync());

@@ -40,9 +40,8 @@ public class UserOidcTests
                                                           "CK.Ng.UserProfile.UserOidc" ] );
         configuration.FirstBinPath.Types.Add( typeof( MyLayoutPackage ) );
 
-        var tsConfig = configuration.FirstBinPath.EnsureTypeScriptConfigurationAspect( targetProjectPath,
-                                                                                       typeof( IGetUserProfileQCommand ),
-                                                                                       typeof( IUserProfile ) ).EnsureCrisFrontier();
+        configuration.FirstBinPath.Types.Add( typeof( IGetUserProfileQCommand ), typeof( IUserProfile ) );
+        var tsConfig = configuration.FirstBinPath.EnsureTypeScriptConfigurationAspect( targetProjectPath ).EnsureCrisFrontier();
         tsConfig["ActiveCultures"] = new JsonArray( "fr" );
 
         var engineRes = await configuration.RunSuccessfullyAsync();

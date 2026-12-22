@@ -57,12 +57,12 @@ public class UserPasswordLostTests
                                                           // The server side (the handler, the token, the mails).
                                                           "CK.UserProfile.UserPassword.Lost" ] );
 
-        var tsConfig = configuration.FirstBinPath.EnsureTypeScriptConfigurationAspect( targetProjectPath,
-                                                                                       typeof( IGetUserProfileQCommand ),
-                                                                                       typeof( ISendForgotPasswordEmailCommand ),
-                                                                                       typeof( IRecoverPasswordCommand ),
-                                                                                       typeof( IO.User.UserPassword.ISetPasswordCommand ),
-                                                                                       typeof( IUserProfile ) ).EnsureCrisFrontier();
+        configuration.FirstBinPath.Types.Add( typeof( IGetUserProfileQCommand ),
+                                              typeof( ISendForgotPasswordEmailCommand ),
+                                              typeof( IRecoverPasswordCommand ),
+                                              typeof( IO.User.UserPassword.ISetPasswordCommand ),
+                                              typeof( IUserProfile ) );
+        var tsConfig = configuration.FirstBinPath.EnsureTypeScriptConfigurationAspect( targetProjectPath ).EnsureCrisFrontier();
 
         tsConfig["ActiveCultures"] = new JsonArray( "fr" );
 

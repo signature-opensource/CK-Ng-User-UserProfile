@@ -40,12 +40,12 @@ public class PreferredCultureTests
                 "CK.SqlServer.Transaction"
             ] );
 
-        var tsConfig = configuration.FirstBinPath.EnsureTypeScriptConfigurationAspect( targetProjectPath,
-                                                                                       typeof( IO.User.PreferredCulture.ISetUserExtendedCultureCommand ),
-                                                                                       typeof( ISetUserNameCommand ),
-                                                                                       typeof( IUpdateUserCommand ),
-                                                                                       typeof( IGetUserProfileQCommand ),
-                                                                                       typeof( IUserProfile ) ).EnsureCrisFrontier();
+        configuration.FirstBinPath.Types.Add( typeof( IO.User.PreferredCulture.ISetUserExtendedCultureCommand ),
+                                              typeof( ISetUserNameCommand ),
+                                              typeof( IUpdateUserCommand ),
+                                              typeof( IGetUserProfileQCommand ),
+                                              typeof( IUserProfile ) );
+        var tsConfig = configuration.FirstBinPath.EnsureTypeScriptConfigurationAspect( targetProjectPath ).EnsureCrisFrontier();
 
         tsConfig["ActiveCultures"] = new JsonArray( "fr" );
         var engineRes = (await configuration.RunSuccessfullyAsync());

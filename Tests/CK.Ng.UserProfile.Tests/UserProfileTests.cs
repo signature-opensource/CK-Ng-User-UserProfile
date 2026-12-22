@@ -40,11 +40,11 @@ public class UserProfileTests
                                                           "CK.UserProfile",
                                                           "CK.SqlServer.Transaction" ] );
 
-        var tsConfig = configuration.FirstBinPath.EnsureTypeScriptConfigurationAspect( targetProjectPath,
-                                                                                       typeof( IUpdateUserCommand ),
-                                                                                       typeof( ISetUserNameCommand ),
-                                                                                       typeof( IGetUserProfileQCommand ),
-                                                                                       typeof( IUserProfile ) ).EnsureCrisFrontier();
+        configuration.FirstBinPath.Types.Add( typeof( IUpdateUserCommand ),
+                                              typeof( ISetUserNameCommand ),
+                                              typeof( IGetUserProfileQCommand ),
+                                              typeof( IUserProfile ) );
+        var tsConfig = configuration.FirstBinPath.EnsureTypeScriptConfigurationAspect( targetProjectPath ).EnsureCrisFrontier();
 
         tsConfig["ActiveCultures"] = new JsonArray( "fr" );
         var engineRes = (await configuration.RunSuccessfullyAsync());
