@@ -15,7 +15,7 @@ namespace CK.Ng.UserProfile.UserPassword.Reset;
 /// feature: the user is already authenticated.
 /// </para>
 /// </summary>
-[TypeScriptPackage]
+[NgPackage]
 [Requires<UserProfilePasswordPackage>]
 // AppRoutes.t anchors on the "children: rPrivatePage" of the generated routes: the private page
 // must be in the graph. Nothing else expresses it since the reset form left it for the

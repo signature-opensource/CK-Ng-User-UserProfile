@@ -17,7 +17,7 @@ namespace CK.Ng.UserProfile.UserBanned;
 /// <c>CanActivateFn</c>, and an <c>AppRoutes.t</c> that hooks it onto the private page.
 /// </para>
 /// </summary>
-[TypeScriptPackage]
+[NgPackage]
 [Requires<UserProfilePackage>]
 // Navigation guard of the banishment flow, registered on the private page by AppRoutes.t.
 [TypeScriptFile( "banned-guard.ts", "bannedGuard" )]

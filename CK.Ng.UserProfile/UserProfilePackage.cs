@@ -7,7 +7,7 @@ using CK.TypeScript;
 
 namespace CK.Ng.UserProfile;
 
-[TypeScriptPackage]
+[NgPackage]
 [Requires<LocalizationPackage, NgCrisAuthenticationPackage>]
 [TypeScriptFile( "user-service.ts", "UserService" )]
 [NgProviderImport( "UserService" )]

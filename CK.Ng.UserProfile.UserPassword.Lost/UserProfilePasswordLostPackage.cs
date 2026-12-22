@@ -1,5 +1,6 @@
 using CK.Core;
 using CK.TypeScript;
+using CK.TS.Angular;
 
 namespace CK.Ng.UserProfile.UserPassword.Lost;
 
@@ -11,7 +12,7 @@ namespace CK.Ng.UserProfile.UserPassword.Lost;
 /// e-mail feature: consumers that do not want it simply do not reference this package.
 /// </para>
 /// </summary>
-[TypeScriptPackage]
+[NgPackage]
 [Requires<UserProfilePasswordPackage>]
 public class UserProfilePasswordLostPackage : TypeScriptPackage
 {

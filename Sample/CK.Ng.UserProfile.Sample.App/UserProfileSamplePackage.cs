@@ -3,10 +3,11 @@ using CK.IO.User.UserBanned;
 using CK.Ng.Cris.AspNet.Authentication;
 using CK.Ng.Cris.AspNet.Authentication.Basic;
 using CK.TypeScript;
+using CK.TS.Angular;
 
 namespace CK.Ng.UserProfile.Sample.App;
 
-[TypeScriptPackage]
+[NgPackage]
 [Requires<NgCrisAuthenticationBasicPackage, NgCrisAuthenticationPackage>]
 [Requires<NamedUser.UserProfileNamedUserPackage>]
 [Requires<PreferredCulture.UserProfilePreferredCulturePackage>]
