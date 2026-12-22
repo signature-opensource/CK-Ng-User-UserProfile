@@ -14,8 +14,8 @@ namespace CK.Ng.UserProfile.UserPassword;
 [Package<UserProfilePasswordPackage>]
 [Requires<PasswordStrengthComponent>]
 [Requires<Zorro.GenericFormComponent>]
-[RegisterTypeScriptType( typeof( ISetPasswordCommand ) )]
-[RegisterTypeScriptType( typeof( IAddPasswordCommand ) )]
+[RegisterTypeScriptType<ISetPasswordCommand>]
+[RegisterTypeScriptType<IAddPasswordCommand>]
 public sealed class ChangePasswordFormComponent : NgComponent
 {
 }

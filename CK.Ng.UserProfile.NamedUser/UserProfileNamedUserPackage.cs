@@ -6,7 +6,7 @@ namespace CK.Ng.UserProfile.NamedUser;
 
 [TypeScriptPackage]
 [Requires<UserProfilePackage>]
-[RegisterTypeScriptType( typeof( ISetUserNamesCommand ) )]
+[RegisterTypeScriptType<ISetUserNamesCommand>]
 public class UserProfileNamedUserPackage : TypeScriptPackage
 {
 }

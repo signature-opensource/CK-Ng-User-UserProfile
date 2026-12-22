@@ -13,9 +13,9 @@ namespace CK.Ng.UserProfile;
 [NgProviderImport( "UserService" )]
 [NgProviderImport( "provideAppInitializer", From = "@angular/core" )]
 [NgProvider( "provideAppInitializer( () => { inject( UserService ); } )" )]
-[RegisterTypeScriptType( typeof( IUpdateUserCommand ) )]
-[RegisterTypeScriptType( typeof( ISetUserNameCommand ) )]
-[RegisterTypeScriptType( typeof( IGetUserProfileQCommand ) )]
+[RegisterTypeScriptType<IUpdateUserCommand>]
+[RegisterTypeScriptType<ISetUserNameCommand>]
+[RegisterTypeScriptType<IGetUserProfileQCommand>]
 public class UserProfilePackage : TypeScriptPackage
 {
 }

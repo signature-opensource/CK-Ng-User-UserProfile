@@ -19,7 +19,7 @@ namespace CK.Ng.UserProfile.UserPassword.Lost;
 [Requires<BasicLoginFormComponent>]
 [Requires<Zorro.GenericFormComponent>]
 [Package<UserProfilePasswordLostPackage>]
-[RegisterTypeScriptType( typeof( ISendForgotPasswordEmailCommand ) )]
+[RegisterTypeScriptType<ISendForgotPasswordEmailCommand>]
 public sealed class PasswordLostFormComponent : NgRoutedComponent
 {
 }

@@ -25,7 +25,7 @@ namespace CK.Ng.UserProfile.UserPassword.Reset;
 [TypeScriptFile( "temporary-password-guard.ts", "temporaryPasswordGuard" )]
 // Guard of the reset page itself, registered on its own route by AuthRoutes.t.
 [TypeScriptFile( "reset-password-page-guard.ts", "resetPasswordPageGuard", "RESET_PASSWORD_URL" )]
-[RegisterTypeScriptType( typeof( ISetPasswordCommand ) )]
+[RegisterTypeScriptType<ISetPasswordCommand>]
 public class UserProfilePasswordResetPackage : TypeScriptPackage
 {
 }

@@ -15,7 +15,7 @@ namespace CK.Ng.UserProfile.UserPassword;
 [NgComponent]
 [Package<UserProfilePasswordPackage>]
 [Requires<ChangePasswordFormComponent>]
-[RegisterTypeScriptType( typeof( IRemovePasswordCommand ) )]
+[RegisterTypeScriptType<IRemovePasswordCommand>]
 public sealed class PasswordSectionComponent : NgComponent
 {
 }

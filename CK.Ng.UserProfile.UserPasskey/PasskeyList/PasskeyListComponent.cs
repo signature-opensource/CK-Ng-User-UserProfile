@@ -14,9 +14,9 @@ namespace CK.Ng.UserProfile.UserPasskey;
 [NgComponent]
 [Package<UserProfilePasskeyPackage>]
 [Requires<PasskeyRegistrationButtonComponent>]
-[RegisterTypeScriptType( typeof( IGetPasskeysQCommand ) )]
-[RegisterTypeScriptType( typeof( IRenamePasskeyCommand ) )]
-[RegisterTypeScriptType( typeof( IDeletePasskeyCommand ) )]
+[RegisterTypeScriptType<IGetPasskeysQCommand>]
+[RegisterTypeScriptType<IRenamePasskeyCommand>]
+[RegisterTypeScriptType<IDeletePasskeyCommand>]
 public sealed class PasskeyListComponent : NgComponent
 {
 }

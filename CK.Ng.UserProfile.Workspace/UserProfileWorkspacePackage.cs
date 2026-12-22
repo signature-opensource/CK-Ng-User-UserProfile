@@ -6,7 +6,7 @@ namespace CK.Ng.UserProfile.Workspace;
 
 [TypeScriptPackage]
 [Requires<UserProfilePackage>]
-[RegisterTypeScriptType( typeof( ISetPreferredWorkspaceIdCommand ) )]
+[RegisterTypeScriptType<ISetPreferredWorkspaceIdCommand>]
 public class UserProfileWorkspacePackage : TypeScriptPackage
 {
 }

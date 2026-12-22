@@ -14,8 +14,8 @@ namespace CK.Ng.UserProfile.UserOidc;
 /// </summary>
 [NgComponent]
 [Package<UserProfileOidcPackage>]
-[RegisterTypeScriptType( typeof( IGetOidcIdentitiesQCommand ) )]
-[RegisterTypeScriptType( typeof( IUnlinkOidcIdentityCommand ) )]
+[RegisterTypeScriptType<IGetOidcIdentitiesQCommand>]
+[RegisterTypeScriptType<IUnlinkOidcIdentityCommand>]
 public sealed class OidcIdentitiesComponent : NgComponent
 {
 }
