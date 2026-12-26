@@ -92,8 +92,9 @@ public class UserPasswordTests
         await using var server = await map.CreateRunningAuthCenterApplicationAsync( c =>
         {
             AuthCenterApplicationTestingExtensions.DefaultIdentity( c );
-            // Its section declares the AuthCenter (DefaultIdentity declares its "Password" and "Weak" options).
-            c["Local:AuthCenter:CriticalLifetimes:Basic"] = "00:00:00";
+            // The "Password" option that DefaultIdentity declares by true gets a section: a key can't have both.
+            c["Local:AuthCenter:Password"] = null;
+            c["Local:AuthCenter:Password:CriticalLifetime"] = "00:00:00";
         } );
         await using var runner = TestHelper.CreateTypeScriptRunner( targetProjectPath, server.ServerAddress );
         await TestHelper.SuspendAsync( resume => resume );

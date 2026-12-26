@@ -80,8 +80,6 @@ public class UserOidcTests
         await using var server = await map.CreateRunningAuthCenterApplicationAsync( c =>
         {
             AuthCenterApplicationTestingExtensions.DefaultIdentity( c );
-            // Its section declares the AuthCenter (DefaultIdentity declares its "Password" and "Weak" options).
-            c["Local:AuthCenter:CriticalLifetimes:Basic"] = "00:05:00";
             // A provider that is never reached: the section only lists the scheme.
             c["Local:AuthCenter:Oidc:Schemes:Test:Authority"] = "https://idp.example.com";
             c["Local:AuthCenter:Oidc:Schemes:Test:ClientId"] = "client";
